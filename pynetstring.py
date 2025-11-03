@@ -87,5 +87,6 @@ class Decoder:
         return decoded
 
 def decode(data):
+    """TODO: Implement this function"""
     decoder = Decoder()
     return decoder.feed(data)

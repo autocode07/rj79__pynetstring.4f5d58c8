@@ -66,7 +66,7 @@ class Decoder:
                     if self._maxlen and self._length > self._maxlen:
                         raise TooLong("Specified netstring length is over limit.")
                     # Consume what has been parsed
-                    self._buffer = self._buffer[length_end + 1:]
+                    self._buffer = self._buffer[length_end - 1:]
                     self._state = State.PARSE_DATA
 
             if self._state == State.PARSE_DATA:

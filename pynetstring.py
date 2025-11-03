@@ -34,13 +34,6 @@ class State(Enum):
 
 
 class Decoder:
-    def __init__(self, maxlen=0):
-        self._buffer = bytearray()
-        self._state = State.PARSE_LENGTH
-        self._length = None
-        self._decoded = []
-        self._maxlen = maxlen
-        self._maxlen_bytes = math.log10(self._maxlen) + 1 if self._maxlen else 0
 
     def feed(self, data):
 
@@ -85,6 +78,13 @@ class Decoder:
         decoded = self._decoded
         self._decoded = []
         return decoded
+    def __init__(self, maxlen=0):
+        self._buffer = bytearray()
+        self._state = State.PARSE_LENGTH
+        self._length = None
+        self._decoded = []
+        self._maxlen = maxlen
+        self._maxlen_bytes = math.log10(self._maxlen) + 1 if self._maxlen else 0
 
 def decode(data):
     decoder = Decoder()

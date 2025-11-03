@@ -2,9 +2,8 @@ from enum import Enum
 import math
 
 def _encode(data):
-    if isinstance(data, str):
-        data = bytes(data, 'utf-8')
-    return bytes(str(len(data)), 'utf-8') + b':' + data + b','
+    """TODO: Implement this function"""
+    pass
 
 def encode(data):
     if isinstance(data, list):
